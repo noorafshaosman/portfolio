@@ -136,3 +136,65 @@ h2{margin-bottom:32px}.eyebrow{font-size:11px}
 .visual{transform:none;opacity:1;clip-path:none}
 .band{height:auto;padding:18px}.track{min-width:100%;flex-wrap:wrap;gap:12px;font-size:0}.track span{font-size:22px}.track[aria-hidden]{display:none}}
 article:nth-child(2){--wait:.1s}article:nth-child(3){--wait:.2s}html:has(dialog[open]){overflow:hidden}
+
+/* Contact and shared profile links */
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,6vw,100px);
+}
+.contact-grid > * {min-width:0}
+.contact-grid p {margin-top:0}
+address {display:grid;gap:6px;font-style:normal;margin-bottom:18px}
+address strong {font:normal 30px Georgia;letter-spacing:-.04em}
+.socials,.social,.email-row,#copy-email {display:flex;align-items:center;gap:8px}
+.socials {gap:24px;flex-wrap:wrap}
+.social,#copy-email {min-height:44px;transition:color .25s,translate .2s}
+.social svg,#copy-email svg {width:21px;height:21px;flex:none;transition:transform .25s}
+.social:is(:hover,:focus-visible),#copy-email:hover {color:var(--blue)}
+.social:is(:hover,:focus-visible) svg,#copy-email:hover svg {transform:translateY(-3px) rotate(-6deg)}
+.compact-socials {gap:2px}
+.compact-socials .social {justify-content:center;width:44px}
+.compact-socials span {display:none}
+#quick .compact-socials {margin-top:15px}
+#email {min-width:0;overflow-wrap:anywhere}
+#email span {border-bottom:1px solid}
+#copy-email {justify-content:center;width:44px;flex:none;border-radius:50%;background:var(--ice);color:var(--ink)}
+#copy-status:not(:empty) {
+  display:inline-block;
+  margin-top:10px;
+  background:var(--ink);
+  color:white;
+  border-radius:12px;
+  padding:9px 14px;
+  font-size:14px;
+  animation:appear .25s;
+}
+#contact-form {display:grid;gap:16px;justify-items:start;--wait:.12s}
+#contact-form label {width:100%;font-size:14px;font-weight:bold}
+#contact-form :is(input,textarea) {
+  display:block;
+  width:100%;
+  margin:6px 0 0;
+  border:1px solid #101d4777;
+  border-radius:8px;
+  padding:11px 14px;
+  background:transparent;
+  color:inherit;
+  font:normal 16px/1.4 Arial,sans-serif;
+}
+#contact-form textarea {resize:vertical;min-height:100px}
+#mail-help {font-size:15px;margin:0;max-width:none}
+@media(max-width:850px) {
+  .contact-grid {grid-template-columns:1fr}
+  #email {font-size:14px}
+}
+@media(prefers-color-scheme:dark) {
+  #contact {background:var(--ink);color:var(--paper);color-scheme:dark;--blue:#b3caff}
+  #contact .cta,#copy-status:not(:empty) {background:var(--ice);color:var(--ink)}
+  #contact .cta:hover {background:var(--blue)}
+  #contact-form :is(input,textarea),#contact .end {border-color:#b3caff99}
+}
+@media(prefers-reduced-motion:reduce) {
+  .social:is(:hover,:focus-visible) svg,#copy-email:hover svg {transform:none}
+}

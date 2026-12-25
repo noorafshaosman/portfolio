@@ -1,5 +1,12 @@
 // Fill these fields with public links. Keep unused values empty.
-const profile = { email: "", github: "", linkedin: "", resume: "" };
+const profile = {
+  name: "Noorafsha Osman",
+  email: "noorafshaosman@gmail.com",
+  github: "https://github.com/noorafshaosman",
+  linkedin: "https://www.linkedin.com/in/noorafsha-osman-543524438/",
+  location: "Kolkata, West Bengal, India",
+  resume: ""
+};
 const projects = [
   {kind:"Hackathon · Leave planner", url:"",
    note:"I put the overlap warning beside the dates so I can check team coverage without leaving the calendar. A teammate has booked 9 December.",
@@ -20,11 +27,63 @@ function link(target,label,url) {
   a.textContent = label + ' ↗';
   $(target).append(a);
 }
-if(profile.email) link('#links',profile.email,'mailto:'+profile.email);
-link('#links','GitHub',profile.github);
-link('#links','LinkedIn',profile.linkedin);
+document.querySelectorAll('[data-name]').forEach(item => item.textContent = profile.name);
+document.querySelectorAll('[data-location]').forEach(item => item.textContent = profile.location);
+$('#email').href = 'mailto:' + profile.email;
+$('#email span').textContent = profile.email;
+
+// Reuse the footer icons so all three sets of links stay in sync.
+document.querySelectorAll('[data-network]').forEach(anchor => {
+  const url = profile[anchor.dataset.network];
+  if (!url) {
+    anchor.remove();
+    return;
+  }
+  anchor.href = url;
+  document.querySelectorAll('.compact-socials').forEach(group => {
+    group.append(anchor.cloneNode(true));
+  });
+});
 link('#links','Résumé',profile.resume);
-if(!$('#links').children.length) $('#links').textContent = 'Contact details coming soon.';
+
+let copyTimer;
+$('#copy-email').addEventListener('click', async () => {
+  const status = $('#copy-status');
+  clearTimeout(copyTimer);
+  status.textContent = '';
+  try {
+    await navigator.clipboard.writeText(profile.email);
+    status.textContent = 'Email copied!';
+  } catch {
+    status.textContent = 'Copy unavailable. Select the address and copy it manually.';
+  }
+  copyTimer = setTimeout(() => status.textContent = '', 4000);
+});
+
+const form = $('#contact-form');
+form.querySelector('button').disabled = false;
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('input, textarea')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('Please enter more than spaces.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const data = new FormData(form);
+  const subject = data.get('subject').trim();
+  const body = [
+    'Name: ' + data.get('visitor').trim(),
+    'Email: ' + data.get('email').trim(),
+    '',
+    data.get('message').trim().replace(/\r?\n/g, '\r\n')
+  ].join('\r\n');
+  const draft = $('#email').href + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(body);
+  window.location.href = draft;
+});
 
 function menu(open){
   $('#nav').classList.toggle('open',open);
@@ -138,3 +197,20 @@ window.addEventListener('resize', updateScroll);
 window.addEventListener('pageshow', updateScroll);
 document.addEventListener('toggle', updateScroll, true);
 updateScroll();
+
+// A small pointer-following effect for mouse users only.
+const magnetic = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+document.querySelectorAll('.talk, .cta, #copy-email').forEach(button => {
+  function reset() {
+    button.style.translate = '';
+  }
+  button.addEventListener('pointermove', event => {
+    if (!magnetic.matches || event.pointerType !== 'mouse') return;
+    const rect = button.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    button.style.translate = (x * 8) + 'px ' + (y * 6) + 'px';
+  });
+  button.addEventListener('pointerleave', reset);
+  magnetic.addEventListener('change', reset);
+});
