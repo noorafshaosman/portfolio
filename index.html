@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Noorafsha Osman, a BCA student in Kolkata learning full-stack web development. Explore interactive frontend projects and the thinking behind them.">
+<title>Noorafsha Osman — Frontend Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body id="home">
+<div class="progress"></div>
+<header class="wrap">
+<a class="logo" href="#home" aria-label="Noorafsha Osman home">No<span>✳</span></a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#work">Projects</a><a href="#about">About</a><a href="#skills">Skills</a></nav>
+<a class="talk" href="#contact">Let's talk <span>↗</span></a>
+</header>
+<main>
+<section class="hero wrap">
+<div class="copy">
+<div class="eyebrow"><i></i> Frontend developer</div>
+<h1><span><b>Noorafsha</b></span> <span><b><em>Osman</em></b></span></h1>
+<svg class="swash" viewBox="0 0 370 36" aria-hidden="true"><path d="M5 27 Q162 -5 358 10 Q184 9 69 31"/></svg>
+<p>I'm a BCA student in Kolkata learning full-stack development. I turn everyday problems into web projects you can try.</p>
+<div class="row"><a class="cta" href="#work">Explore projects <span>↓</span></a><button popovertarget="quick" class="underline" id="intro">Quick intro ＋</button></div>
+</div>
+<div class="visual">
+<div class="print">
+<div class="crop"><img src="blue-hour.png" alt="Oil painting of a woman in a blue hijab looking over a lake surrounded by wildflowers" fetchpriority="high"></div>
+<div class="caption">Blue hour <span>✧  N.O.</span></div>
+</div>
+<svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M40 0Q44 41 80 44Q44 47 40 90Q36 47 0 44Q36 41 40 0M85 54Q86 72 100 74Q86 76 85 94Q84 76 70 74Q84 72 85 54"/></svg>
+<a class="seal" href="#about" aria-label="Scroll to my story">
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><text><textPath href="#circle" textLength="275">MY STORY ✦ SCROLL DOWN ✦ </textPath></text></svg>↘</a>
+</div>
+</section>
+<div class="band"><div class="track"><span>HTML</span>✳<span>CSS</span>✳<span>JavaScript</span>✳<span>Python</span>✳<span>Java</span>✳<span>GitHub</span>✳</div></div>
+<section class="wrap block" id="work" tabindex="-1">
+<div class="eyebrow">01 / Projects</div><h2 data-reveal>Selected <em>work.</em></h2>
+<div class="projects">
+<article data-reveal>
+<button class="cover mint" data-id="0" aria-label="Explore Team Leave Planner"><span class="sheet"><small>TEAM CALENDAR</small><strong>December</strong><span class="week">M T W T F S S<br>7 8 <mark>9</mark> 10 11 12 13</span></span></button>
+<h3>Team Leave Planner</h3><p>I made a calendar to spot overlapping leave requests.</p>
+<button data-id="0" class="underline">Try the calendar ↗</button>
+</article>
+<article data-reveal>
+<button class="cover peach" data-id="1" aria-label="Explore Myntra Storefront"><span class="sheet"><small>THE STYLE EDIT</small><strong>New<br><em>season.</em></strong></span></button>
+<h3>Myntra Storefront</h3><p>I explored image sizing, spacing and motion on a fashion homepage.</p>
+<button data-id="1" class="underline">Flip the banner ↗</button>
+</article>
+<article data-reveal>
+<button class="cover periwinkle" data-id="2" aria-label="Explore Finance Dashboard"><span class="sheet"><small>SAVINGS</small><strong>₹8,400</strong><svg viewBox="0 0 200 45"><path d="M1 42L31 23L55 32L83 16L100 20L134 7L170 19L199 2" stroke="currentColor" stroke-width="3" fill="none"/></svg></span></button>
+<h3>Finance Dashboard</h3><p>I used CSS Grid to show income, expenses and savings side by side.</p>
+<button data-id="2" class="underline">Adjust the budget ↗</button>
+</article>
+</div>
+</section>
+<section class="dark" id="about" tabindex="-1"><div class="wrap block">
+<div class="eyebrow">02 / My story</div>
+<h2 data-reveal>From humanities<br>to <em>writing code.</em></h2>
+<div class="story" data-reveal><p>One design puzzle I remember was a gap between two images. I kept changing their widths until I realised the answer was in the grid around them.</p><p>Now I'm studying for a Bachelor of Computer Applications in Kolkata. I still love getting the details of a page right, and I'm learning how to connect what you see on screen to a database.</p></div>
+</div></section>
+<section id="skills" tabindex="-1" class="wrap block">
+<div class="eyebrow">03 / Skills</div><h2 data-reveal>My <em>toolkit.</em></h2>
+<details open><summary>Frontend</summary><p>HTML, CSS, JavaScript, Flexbox, Grid and responsive layouts</p></details>
+<details><summary>Programming & tools</summary><p>C, Python, Java, VS Code and GitHub Desktop</p></details>
+<details><summary>Currently learning</summary><p>SQL, relational databases and backend development</p></details>
+</section>
+</main>
+<footer id="contact"><div class="wrap block"><div class="eyebrow">04 / Contact</div><h2 data-reveal>Let's <em>talk.</em></h2><p>I'm looking for a frontend internship and open to student collaborations.</p><div id="links" class="row"></div><div class="end">© Noorafsha Osman <a href="#home">Back to top ↑</a></div></div></footer>
+<aside id="quick" popover><button class="close" popovertarget="quick" popovertargetaction="hide" aria-label="Close introduction">×</button><div class="eyebrow">Kolkata, India</div><h3>Hi, I'm Noorafsha.</h3><p>I'm a BCA student who learns by rebuilding interfaces. Try my leave planner demo to see how I handle two people asking for the same day off.</p><a class="underline" href="#work">See my work ↓</a></aside>
+<dialog aria-labelledby="project-title"><button class="close" autofocus aria-label="Close project">×</button><div class="eyebrow" id="kind"></div><h3 id="project-title"></h3><p id="note"></p><div id="demo"></div><small>Interactive demo · Sample data</small><div id="sources" class="row"></div></dialog>
+</body></html>

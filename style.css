@@ -1,0 +1,138 @@
+:root{--ink:#101d47;--blue:#294fc0;--ice:#e5edfc;--paper:#fffcf4;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px Arial,sans-serif;background:linear-gradient(112deg,#f6f8ff,#ccdcfb) fixed}
+main{overflow:clip}
+button,a{color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #c25924;outline-offset:5px}
+.wrap{width:86%;max-width:1440px;margin-inline:auto}
+header,nav,.row,.eyebrow,.caption,.end,.band,.track,.cta,.talk{display:flex;align-items:center}
+header,.caption,.end{justify-content:space-between}
+header{position:relative;z-index:5;height:90px;border-bottom:1px solid #101d4733}
+.logo{font:italic bold 43px Georgia;letter-spacing:-4px}
+.logo span{font:24px Arial;vertical-align:top;color:var(--blue);margin-left:4px}
+nav{gap:3.5vw}nav a,.row,.talk,#menu{font-size:15px}
+nav a:hover,.underline:hover,.end a:hover{color:var(--blue)}
+#menu{display:none}
+.talk,.cta{border-radius:99px;padding:0 24px;height:46px;gap:16px;transition:.3s}
+.talk{border:1px solid}
+.cta,.talk:hover{background:var(--ink);color:white}
+.cta{height:54px;gap:24px}
+.cta:hover{background:var(--blue);transform:translateY(-3px)}
+.cta span,.talk span{font-size:21px}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding-block:clamp(75px,6.4vw,115px) clamp(82px,7vw,124px)}
+.copy{position:relative;z-index:1}
+.eyebrow{font:bold 12px/1.5 Arial;text-transform:uppercase;letter-spacing:.17em;gap:13px;color:var(--blue)}
+.eyebrow i{width:9px;height:9px;background:currentColor;border-radius:50%;box-shadow:0 0 0 5px #294fc018;margin-left:5px}
+h1,h2,h3{font:normal min(10.7vw,178px)/.92 'Times New Roman',serif;letter-spacing:-.06em;margin:0}
+h1{margin-top:22px}
+h1 span{display:block;overflow:hidden;padding:0 .08em .08em 0;margin-bottom:-.08em}
+h1 b{font-weight:400;display:block;animation:lift .95s cubic-bezier(.18,.82,.25,1) both}
+h1 span+span b{animation-delay:.15s}
+em{color:var(--blue)}
+.swash{width:55%;display:block;margin:0 0 22px;fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:700;animation:draw 1s .65s both}
+p{line-height:1.6;margin:15px 0 25px;font-size:clamp(16px,1.3vw,22px);max-width:45ch;text-wrap:pretty}
+.row{gap:28px;flex-wrap:wrap}
+.underline{padding:6px 0;border-bottom:1px solid}
+.visual{position:relative;width:83%;margin-left:10%;transform:translateY(var(--drift,0px))}
+.print{padding:3.4% 3.4% 0;background:var(--paper);box-shadow:2px 15px 40px #13235430,0 1px 4px #13235420;transform:rotate(5deg);animation:turn 1.25s both}
+.print:before{content:"";position:absolute;z-index:1;top:-2%;left:32%;width:36%;height:7%;background:#e4d8bfaa;transform:rotate(-10deg);box-shadow:0 1px 1px #0001}
+.crop{overflow:hidden;aspect-ratio: .86}
+img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s;animation:unveil 1.25s both}
+.print:hover img{scale:1.06}
+.caption{font:italic clamp(18px,1.65vw,30px) Georgia;padding:4% 1%}
+.caption span{font-size:.7em}
+.spark,.seal{position:absolute;color:var(--blue);fill:currentColor}
+.spark{width:21%;top:1%;left:-13%;animation:twinkle 4s ease-in-out infinite}
+.seal{display:grid;place-items:center;bottom:20%;left:-14%;width:28%;aspect-ratio:1;background:var(--blue);color:white;border-radius:100%;font-size:min(3.6vw,60px);transition:.3s}
+.seal:hover{background:var(--ink)}
+.seal svg{position:absolute;width:100%;font:600 11px Arial;letter-spacing:1.7px;animation:spin 24s linear infinite}
+.band{overflow:hidden;background:var(--ink);color:#abc4ff;height:92px}
+.track{min-width:max(100%,880px);justify-content:space-around;animation:slide 35s linear infinite;font-size:23px}
+.track span{font:italic clamp(26px,2.45vw,44px) Georgia;color:white}
+.band:hover .track{animation-play-state:paused}
+.progress{position:fixed;inset:0 0 auto;z-index:10;height:3px;background:#587afa;transform:scaleX(var(--read,0));transform-origin:left}
+.block{padding-block:clamp(74px,8vw,144px)}
+h2{font-size:clamp(54px,7.6vw,130px);margin:24px 0 50px}
+h3{font-size:clamp(30px,2.7vw,55px);letter-spacing:-.055em;margin:25px 0 12px}
+.projects,.story{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6vw}
+article{display:flex;flex-direction:column;align-items:start}
+article p{font-size:17px;margin-top:0}
+article .underline{margin-top:auto}
+.cover{display:grid;place-items:center;aspect-ratio:1.12;width:100%;overflow:hidden;container-type:inline-size}
+.mint{background:#a9c5be}
+.peach{background:#eba792}
+.periwinkle{background:#94a9eb}
+.sheet{display:block;width:74%;padding:7%;background:var(--paper);box-shadow:0 6cqw 12cqw #16233c33;text-align:left;transform:rotate(-7deg);transition:transform .5s}
+.sheet small{font-size:3cqw;letter-spacing:.14em}
+.sheet strong{display:block;font:8cqw Georgia;letter-spacing:-.04em;margin:4cqw 0}
+.week{font:4cqw/2 monospace}
+mark{background:#afd5cc}
+.peach .sheet,.sale{transform:rotate(6deg);background:radial-gradient(circle at 100% 60%,#e48160 31%,transparent 31.4%),#fff0de;color:#923824}
+.peach strong{font:italic 13cqw/.86 Georgia}
+.peach em{color:inherit}
+.cover:hover .sheet,.cover:focus-visible .sheet{transform:rotate(0) scale(1.1)}
+.dark{background:var(--ink);color:white}
+.dark em,.dark .eyebrow{color:#b3caff}
+.story{grid-template-columns:1fr 1fr}
+details{border-top:1px solid #101d4755}
+summary{cursor:pointer;display:flex;justify-content:space-between;font:clamp(24px,3vw,50px) Georgia;padding:22px 0;letter-spacing:-.04em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+'}
+details[open] summary:after{content:'−'}
+details p{margin-top:0;max-width:none;animation:appear .45s}
+footer{background:var(--paper)}
+footer .block{padding-bottom:32px}
+.end{margin-top:80px;padding-top:28px;border-top:1px solid #101d4744;font-size:14px}
+dialog,aside{border:0;background:var(--paper);width:min(92%,520px);padding:clamp(26px,4vw,48px);color:inherit;box-shadow:0 20px 80px #07133840}
+dialog[open],aside:popover-open{animation:appear .4s}
+::backdrop{background:#07133888;backdrop-filter:blur(6px)}
+.close{position:absolute;right:14px;top:10px;font-size:30px;width:42px;height:42px}
+dialog .eyebrow,aside .eyebrow{padding-right:34px}
+#days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#demo #days button{margin:0;padding:12px 0;min-height:44px}
+#demo button:focus-visible{box-shadow:0 0 0 6px #c25924}
+#demo input{min-height:32px;accent-color:var(--blue)}
+#demo{background:var(--ice);padding:22px;margin-bottom:12px}
+#demo button{padding:12px;background:var(--ink);color:white;margin:5px 3px}
+#demo button[aria-pressed=true]{background:var(--blue);outline:2px solid var(--blue);outline-offset:2px}
+output,input{display:block;margin-block:16px;width:100%;line-height:1.5}
+.sale{display:grid;align-items:center;min-height:92px;padding:14px;font:italic clamp(22px,5vw,28px) Georgia;transform:none;margin-bottom:12px}
+.sale.flip{animation:flip .6s}
+#links a{overflow-wrap:anywhere}
+@keyframes flip{from{transform:perspective(600px) rotateX(-95deg)}}
+@keyframes lift{from{transform:translateY(115%) rotate(5deg)}}
+@keyframes draw{from{stroke-dashoffset:700}}
+@keyframes turn{from{transform:rotate(-8deg) translateY(8%);opacity:0}}
+@keyframes unveil{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{50%{transform:scale(.78) rotate(12deg)}}
+@keyframes slide{to{transform:translateX(-100%)}}
+@keyframes appear{from{opacity:0;transform:translateY(22px) rotate(-2deg)}}
+.entered{animation:appear .7s var(--wait,0s) backwards}
+.entered:focus-within{animation:none}
+@media(max-width:950px){
+.seal{min-width:84px}.hero{grid-template-columns:53% 47%}.row{gap:16px}.cta{padding:0 16px;gap:10px}
+.projects{grid-template-columns:1fr 1fr;gap:48px 22px}.copy p{max-width:34ch}}
+@media(max-width:740px){
+header{height:72px}.logo{font-size:34px}.talk{height:40px;padding:0 14px;gap:8px}
+#menu{display:block;margin-left:auto;margin-right:22px}
+nav{display:none;position:absolute;top:100%;background:var(--paper);width:100%;padding:24px;box-shadow:0 14px 35px #1112}
+nav.open{display:grid;gap:25px}
+.hero,.projects,.story{grid-template-columns:1fr}
+.hero{padding:50px 0 68px;gap:52px}
+h1{font-size:21vw}.copy p{max-width:42ch}.row{font-size:14px}
+.visual{width:min(78%,400px);margin:auto}.seal{font-size:min(8vw,44px);bottom:23%}
+.band{height:70px}.story{gap:0}.cover{aspect-ratio:1.24}
+h2{margin-bottom:32px}.eyebrow{font-size:11px}
+}
+@media(max-width:480px){
+  #demo{padding:14px}
+  .end{gap:12px;flex-wrap:wrap}
+  .row{column-gap:12px}
+  .cta{padding:0 13px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.visual{transform:none;opacity:1;clip-path:none}
+.band{height:auto;padding:18px}.track{min-width:100%;flex-wrap:wrap;gap:12px;font-size:0}.track span{font-size:22px}.track[aria-hidden]{display:none}}
+article:nth-child(2){--wait:.1s}article:nth-child(3){--wait:.2s}html:has(dialog[open]){overflow:hidden}
